@@ -1,5 +1,5 @@
 import csv 
-
+from exceptions import BookNotFoundError
 class Library:
     def __init__(self):
         self.books =[]
@@ -27,7 +27,7 @@ class Library:
             if book.title.lower()==title.lower():
                 return book 
 
-        return None      
+        raise BookNotFoundError("Book not found.")
 
     def save_books(self):
         with open("books.csv","w",newline="") as file:

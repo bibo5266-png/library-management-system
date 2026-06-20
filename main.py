@@ -1,3 +1,5 @@
+from exceptions import BookNotFoundError
+
 from book import Book 
 from member import Member
 from borrow_record import  BorrowRecord 
@@ -37,15 +39,18 @@ while True:
 
 
     elif choice =="2":
-        title=input("Enter book title:")
+        try:
+           title=input("Enter book title:")
 
-        result=library.search_book(title)
+           result=library.search_book(title)
+           result.display_info()
 
-        if result:
-            result.display_info()
+        except BookNotFoundError as e:
+            print(e)   
 
-        else:
-            print("Book not found")    
+
+
+
     elif choice=="3":
        
        try:  
